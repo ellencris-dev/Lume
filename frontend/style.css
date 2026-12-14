@@ -1,0 +1,513 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --fundo: #f7f3e9;
+    --cartao: #fffdf8;
+    --marrom: #3d2b1f;
+    --botao: #80613c;
+    --dourado: #c9a24b;
+    --suave: #8c7969;
+    --borda: #e8dfd2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--marrom);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    background: var(--cartao);
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--borda);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca svg {
+    width: 58px;
+    height: 58px;
+}
+
+.marca h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--marrom);
+}
+
+.marca span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--suave);
+}
+
+.botao-sair {
+    background: transparent;
+    color: var(--botao);
+    border: 1px solid var(--borda);
+    padding: 10px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.botao-sair:hover {
+    background: #f3eadc;
+}
+
+/* CONTEÚDO */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* BOAS-VINDAS */
+
+.boas-vindas {
+    background: #eee5d6;
+    border-radius: 20px;
+    padding: 55px 45px;
+    margin-bottom: 30px;
+}
+
+.etiqueta {
+    color: #a17c43;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.boas-vindas h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.boas-vindas > p:last-child {
+    max-width: 570px;
+    color: #756454;
+    line-height: 1.7;
+}
+
+/* ESTATÍSTICAS */
+
+.estatisticas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 55px;
+}
+
+.estatistica {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+}
+
+.numero {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: var(--botao);
+}
+
+.descricao {
+    color: var(--suave);
+    font-size: 13px;
+}
+
+/* SEÇÕES */
+
+.secao-estante,
+.secao-cadastro {
+    margin-bottom: 55px;
+}
+
+.titulo-secao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.titulo-secao h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+}
+
+.icone-estante {
+    color: var(--dourado);
+    font-size: 30px;
+}
+
+/* ESTANTE DE LIVROS */
+
+.lista-livros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.lista-livros > p {
+    color: var(--suave);
+}
+
+.livro-card {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 18px #3d2b1f08;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.livro-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #3d2b1f12;
+}
+
+.livro-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.sem-capa {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee5d6;
+    border-radius: 10px;
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.livro-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.livro-card p {
+    color: var(--suave);
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+/* PROGRESSO DE LEITURA */
+
+.progresso {
+    height: 8px;
+    background: #eee5d6;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progresso div {
+    height: 100%;
+    background: var(--dourado);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.atualizar-leitura input {
+    margin-top: 12px;
+}
+
+/* ANOTAÇÕES NOS CARDS */
+
+.livro-card textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    margin-top: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    background: #faf8f2;
+    font-family: inherit;
+    resize: vertical;
+}
+
+/* FORMULÁRIO */
+
+.secao-cadastro {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.form-livro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* CAMPOS DE TEXTO */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    background: #faf8f2;
+    color: var(--marrom);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 2px #c9a24b18;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* SUBTÍTULOS DO FORMULÁRIO */
+
+.subtitulo-formulario {
+    grid-column: 1 / -1;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--botao);
+    margin-top: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borda);
+}
+
+/* PRÉVIA DA CAPA */
+
+.previa-capa {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.previa-capa img {
+    width: 110px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+    background: #f7f3e9;
+}
+
+.previa-capa p {
+    color: var(--suave);
+    font-size: 12px;
+}
+
+/* DETALHES DA LEITURA */
+
+.detalhes-leitura {
+    background: #f7f3e9;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.detalhes-leitura p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: var(--suave);
+}
+
+/* AVALIAÇÃO COM ESTRELAS */
+
+.avaliacao {
+    color: var(--dourado);
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+/* FRASE FAVORITA */
+
+.frase-favorita {
+    background: #f5eddf;
+    border-left: 3px solid var(--dourado);
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 5px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--marrom);
+    line-height: 1.6;
+}
+
+/* BOTÕES */
+
+.botao-principal,
+.livro-card button {
+    border: none;
+    background: var(--botao);
+    color: white;
+    padding: 13px 18px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-principal {
+    grid-column: 1 / -1;
+}
+
+.botao-principal:hover,
+.livro-card button:hover {
+    background: #654a2e;
+}
+
+.livro-card button {
+    width: 100%;
+    margin-top: 9px;
+}
+
+.livro-card .botao-excluir {
+    background: #f3e4df;
+    color: #985e50;
+}
+
+.livro-card .botao-excluir:hover {
+    background: #ead2ca;
+}
+
+/* MENSAGENS */
+
+.mensagem {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    color: var(--botao);
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--suave);
+    font-size: 13px;
+    border-top: 1px solid var(--borda);
+}
+
+footer strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--botao);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .cabecalho {
+        padding: 12px 5%;
+    }
+
+    .container {
+        width: 92%;
+        margin-top: 25px;
+    }
+
+    .boas-vindas {
+        padding: 35px 25px;
+    }
+
+    .boas-vindas h2 {
+        font-size: 29px;
+    }
+
+    .estatisticas {
+        gap: 9px;
+    }
+
+    .estatistica {
+        padding: 15px 5px;
+    }
+
+    .numero {
+        font-size: 27px;
+    }
+
+    .descricao {
+        font-size: 10px;
+    }
+
+    .form-livro {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo,
+    .botao-principal,
+    .subtitulo-formulario {
+        grid-column: 1;
+    }
+
+    .secao-cadastro {
+        padding: 20px;
+    }
+
+    .previa-capa {
+        flex-wrap: wrap;
+    }
+
+    .titulo-secao h2 {
+        font-size: 25px;
+    }
+}

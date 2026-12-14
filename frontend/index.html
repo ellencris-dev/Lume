@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lume | Diário de Leitura</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="marca">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 4c3 5 7 8 7 13a7 7 0 0 1-14 0c0-2 1-4 2-5 1 2 2 3 3 3 0-4 0-7 2-11z" fill="#c9a24b"/>
+                <path d="M6 26c6-2 13-2 18 2 5-4 12-4 18-2v16c-6-2-13-2-18 2-5-4-12-2-18-2z" fill="none" stroke="#3d2b1f" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M24 28v16" stroke="#3d2b1f" stroke-width="2.5"/>
+            </svg>
+            <div>
+                <h1>Lume</h1>
+                <span>DIÁRIO DE LEITURA</span>
+            </div>
+        </div>
+
+        <button class="botao-sair" onclick="sair()">Sair da conta</button>
+    </header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <p class="etiqueta">SEU CANTINHO LITERÁRIO</p>
+            <h2>Um universo de histórias<br>espera por você.</h2>
+            <p>Registre suas leituras, acompanhe seu progresso e guarde os momentos que cada livro proporciona.</p>
+        </section>
+
+        <section class="estatisticas">
+            <div class="estatistica">
+                <span class="numero" id="totalLivros">0</span>
+                <span class="descricao">Livros cadastrados</span>
+            </div>
+
+            <div class="estatistica">
+                <span class="numero" id="livrosLendo">0</span>
+                <span class="descricao">Em andamento</span>
+            </div>
+
+            <div class="estatistica">
+                <span class="numero" id="livrosConcluidos">0</span>
+                <span class="descricao">Concluídos</span>
+            </div>
+        </section>
+
+        <section class="secao-estante">
+            <div class="titulo-secao">
+                <div>
+                    <p class="etiqueta">SUAS HISTÓRIAS</p>
+                    <h2>Minha estante</h2>
+                </div>
+                <span class="icone-estante">✦</span>
+            </div>
+
+            <div id="listaLivros" class="lista-livros">
+                <p>Carregando sua estante...</p>
+            </div>
+        </section>
+
+        <section class="secao-cadastro">
+
+            <div class="titulo-secao">
+                <div>
+                    <p class="etiqueta">UMA NOVA HISTÓRIA</p>
+                    <h2>Adicionar livro</h2>
+                </div>
+                <span class="icone-estante">✧</span>
+            </div>
+
+            <form id="formLivro" class="form-livro">
+
+                <h3 class="subtitulo-formulario"> Sobre o livro</h3>
+
+                <div class="campo">
+                    <label for="titulo">Título do livro</label>
+                    <input type="text" id="titulo" placeholder="Nome do livro" required>
+                </div>
+
+                <div class="campo">
+                    <label for="autor">Autor</label>
+                    <input type="text" id="autor" placeholder="Nome do autor" required>
+                </div>
+
+                <div class="campo">
+                    <label for="totalPaginas">Total de páginas</label>
+                    <input type="number" id="totalPaginas" min="1" placeholder="Ex.: 304" required>
+                </div>
+
+                <div class="campo">
+                    <label for="genero">Gênero literário</label>
+                    <input type="text" id="genero" placeholder="Ex.: Romance, fantasia..." required>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="capa">Foto da capa do livro</label>
+                    <input type="file" id="capa" accept="image/*">
+                    <div class="previa-capa">
+                        <img id="previewCapa" src="" alt="Prévia da capa" hidden>
+                        <p id="textoPreview">A capa escolhida aparecerá aqui.</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h3 class="subtitulo-formulario"> Minha jornada de leitura</h3>
+
+                <div class="campo">
+                    <label for="dataInicio">Data em que comecei</label>
+                    <input type="date" id="dataInicio">
+                </div>
+
+                <div class="campo">
+                    <label for="dataTermino">Data em que terminei</label>
+                    <input type="date" id="dataTermino">
+                </div>
+
+                <hr>
+
+                <h3 class="subtitulo-formulario"> Minha avaliação</h3>
+
+                <div class="campo campo-completo">
+                    <label for="avaliacao">Quantas estrelas esse livro merece?</label>
+                    <select id="avaliacao">
+                        <option value="">Ainda não avaliei</option>
+                        <option value="1">⭐ 1 estrela</option>
+                        <option value="2">⭐⭐ 2 estrelas</option>
+                        <option value="3">⭐⭐⭐ 3 estrelas</option>
+                        <option value="4">⭐⭐⭐⭐ 4 estrelas</option>
+                        <option value="5">⭐⭐⭐⭐⭐ 5 estrelas</option>
+                    </select>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="reacao">Qual foi sua reação ao livro?</label>
+                    <select id="reacao">
+                        <option value="">Escolha uma reação</option>
+                        <option value="Apaixonante ❤️">Apaixonante ❤️</option>
+                        <option value="Emocionante 🥹">Emocionante 🥹</option>
+                        <option value="Surpreendente 😮">Surpreendente 😮</option>
+                        <option value="Divertido 😂">Divertido 😂</option>
+                        <option value="Reflexivo 💭">Reflexivo 💭</option>
+                        <option value="Não gostei 😕">Não gostei 😕</option>
+                    </select>
+                </div>
+
+                <hr>
+
+                <h3 class="subtitulo-formulario"> Minhas lembranças</h3>
+
+                <div class="campo campo-completo">
+                    <label for="fraseFavorita">Frase favorita</label>
+                    <textarea id="fraseFavorita" rows="3" placeholder="Escreva uma frase que marcou você..."></textarea>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="anotacoes">Minha opinião sobre o livro</label>
+                    <textarea id="anotacoes" rows="5" placeholder="O que você achou da história? O que sentiu durante a leitura?"></textarea>
+                </div>
+
+                <button type="submit" class="botao-principal">
+                     Adicionar à minha estante
+                </button>
+
+                <p id="mensagem" class="mensagem"></p>
+
+            </form>
+        </section>
+
+        <footer>
+            <p>Feito com carinho para quem ama histórias.</p>
+            <strong>Lume ✦</strong>
+        </footer>
+
+    </main>
+
+    <script src="autenticacao.js"></script>
+    <script>
+        verificarLogin();
+    </script>
+    <script src="script.js"></script>
+
+</body>
+</html>
